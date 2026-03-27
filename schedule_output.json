@@ -1,0 +1,44 @@
+{
+  "entries": [
+    {
+      "class_id": 0,
+      "room_id": 1,
+      "start_slot": 15
+    },
+    {
+      "class_id": 1,
+      "room_id": 2,
+      "start_slot": 110
+    },
+    {
+      "class_id": 2,
+      "room_id": 2,
+      "start_slot": 78
+    },
+    {
+      "class_id": 3,
+      "room_id": 1,
+      "start_slot": 0
+    },
+    {
+      "class_id": 4,
+      "room_id": 0,
+      "start_slot": 97
+    },
+    {
+      "class_id": 5,
+      "room_id": 1,
+      "start_slot": 61
+    },
+    {
+      "class_id": 6,
+      "room_id": 0,
+      "start_slot": 62
+    },
+    {
+      "class_id": 7,
+      "room_id": 2,
+      "start_slot": 87
+    }
+  ]
+}

@@ -1,0 +1,364 @@
+{
+  "entries": [
+    {
+      "class_id": 0,
+      "room_id": 1,
+      "start_slot": 43
+    },
+    {
+      "class_id": 1,
+      "room_id": 10,
+      "start_slot": 52
+    },
+    {
+      "class_id": 2,
+      "room_id": 9,
+      "start_slot": 59
+    },
+    {
+      "class_id": 3,
+      "room_id": 4,
+      "start_slot": 87
+    },
+    {
+      "class_id": 4,
+      "room_id": 14,
+      "start_slot": 114
+    },
+    {
+      "class_id": 5,
+      "room_id": 15,
+      "start_slot": 112
+    },
+    {
+      "class_id": 6,
+      "room_id": 11,
+      "start_slot": 109
+    },
+    {
+      "class_id": 7,
+      "room_id": 10,
+      "start_slot": 91
+    },
+    {
+      "class_id": 8,
+      "room_id": 4,
+      "start_slot": 116
+    },
+    {
+      "class_id": 9,
+      "room_id": 22,
+      "start_slot": 99
+    },
+    {
+      "class_id": 10,
+      "room_id": 10,
+      "start_slot": 93
+    },
+    {
+      "class_id": 11,
+      "room_id": 5,
+      "start_slot": 21
+    },
+    {
+      "class_id": 12,
+      "room_id": 11,
+      "start_slot": 39
+    },
+    {
+      "class_id": 13,
+      "room_id": 11,
+      "start_slot": 69
+    },
+    {
+      "class_id": 14,
+      "room_id": 23,
+      "start_slot": 41
+    },
+    {
+      "class_id": 15,
+      "room_id": 11,
+      "start_slot": 45
+    },
+    {
+      "class_id": 16,
+      "room_id": 11,
+      "start_slot": 65
+    },
+    {
+      "class_id": 17,
+      "room_id": 23,
+      "start_slot": 3
+    },
+    {
+      "class_id": 18,
+      "room_id": 11,
+      "start_slot": 118
+    },
+    {
+      "class_id": 19,
+      "room_id": 22,
+      "start_slot": 92
+    },
+    {
+      "class_id": 20,
+      "room_id": 6,
+      "start_slot": 40
+    },
+    {
+      "class_id": 21,
+      "room_id": 16,
+      "start_slot": 124
+    },
+    {
+      "class_id": 22,
+      "room_id": 1,
+      "start_slot": 79
+    },
+    {
+      "class_id": 23,
+      "room_id": 15,
+      "start_slot": 126
+    },
+    {
+      "class_id": 24,
+      "room_id": 15,
+      "start_slot": 83
+    },
+    {
+      "class_id": 25,
+      "room_id": 6,
+      "start_slot": 31
+    },
+    {
+      "class_id": 26,
+      "room_id": 16,
+      "start_slot": 118
+    },
+    {
+      "class_id": 27,
+      "room_id": 2,
+      "start_slot": 17
+    },
+    {
+      "class_id": 28,
+      "room_id": 17,
+      "start_slot": 62
+    },
+    {
+      "class_id": 29,
+      "room_id": 17,
+      "start_slot": 116
+    },
+    {
+      "class_id": 30,
+      "room_id": 16,
+      "start_slot": 35
+    },
+    {
+      "class_id": 31,
+      "room_id": 7,
+      "start_slot": 22
+    },
+    {
+      "class_id": 32,
+      "room_id": 13,
+      "start_slot": 91
+    },
+    {
+      "class_id": 33,
+      "room_id": 1,
+      "start_slot": 47
+    },
+    {
+      "class_id": 34,
+      "room_id": 13,
+      "start_slot": 73
+    },
+    {
+      "class_id": 35,
+      "room_id": 20,
+      "start_slot": 67
+    },
+    {
+      "class_id": 36,
+      "room_id": 7,
+      "start_slot": 124
+    },
+    {
+      "class_id": 37,
+      "room_id": 15,
+      "start_slot": 128
+    },
+    {
+      "class_id": 38,
+      "room_id": 14,
+      "start_slot": 21
+    },
+    {
+      "class_id": 39,
+      "room_id": 24,
+      "start_slot": 1
+    },
+    {
+      "class_id": 40,
+      "room_id": 12,
+      "start_slot": 53
+    },
+    {
+      "class_id": 41,
+      "room_id": 3,
+      "start_slot": 91
+    },
+    {
+      "class_id": 42,
+      "room_id": 21,
+      "start_slot": 95
+    },
+    {
+      "class_id": 43,
+      "room_id": 21,
+      "start_slot": 116
+    },
+    {
+      "class_id": 44,
+      "room_id": 3,
+      "start_slot": 30
+    },
+    {
+      "class_id": 45,
+      "room_id": 17,
+      "start_slot": 59
+    },
+    {
+      "class_id": 46,
+      "room_id": 16,
+      "start_slot": 70
+    },
+    {
+      "class_id": 47,
+      "room_id": 8,
+      "start_slot": 17
+    },
+    {
+      "class_id": 48,
+      "room_id": 2,
+      "start_slot": 65
+    },
+    {
+      "class_id": 49,
+      "room_id": 18,
+      "start_slot": 112
+    },
+    {
+      "class_id": 50,
+      "room_id": 19,
+      "start_slot": 83
+    },
+    {
+      "class_id": 51,
+      "room_id": 8,
+      "start_slot": 86
+    },
+    {
+      "class_id": 52,
+      "room_id": 18,
+      "start_slot": 124
+    },
+    {
+      "class_id": 53,
+      "room_id": 19,
+      "start_slot": 90
+    },
+    {
+      "class_id": 54,
+      "room_id": 2,
+      "start_slot": 120
+    },
+    {
+      "class_id": 55,
+      "room_id": 2,
+      "start_slot": 95
+    },
+    {
+      "class_id": 56,
+      "room_id": 19,
+      "start_slot": 100
+    },
+    {
+      "class_id": 57,
+      "room_id": 19,
+      "start_slot": 124
+    },
+    {
+      "class_id": 58,
+      "room_id": 18,
+      "start_slot": 69
+    },
+    {
+      "class_id": 59,
+      "room_id": 18,
+      "start_slot": 114
+    },
+    {
+      "class_id": 60,
+      "room_id": 1,
+      "start_slot": 7
+    },
+    {
+      "class_id": 61,
+      "room_id": 22,
+      "start_slot": 11
+    },
+    {
+      "class_id": 62,
+      "room_id": 13,
+      "start_slot": 39
+    },
+    {
+      "class_id": 63,
+      "room_id": 1,
+      "start_slot": 71
+    },
+    {
+      "class_id": 64,
+      "room_id": 11,
+      "start_slot": 93
+    },
+    {
+      "class_id": 65,
+      "room_id": 11,
+      "start_slot": 85
+    },
+    {
+      "class_id": 66,
+      "room_id": 3,
+      "start_slot": 61
+    },
+    {
+      "class_id": 67,
+      "room_id": 21,
+      "start_slot": 90
+    },
+    {
+      "class_id": 68,
+      "room_id": 21,
+      "start_slot": 67
+    },
+    {
+      "class_id": 69,
+      "room_id": 8,
+      "start_slot": 1
+    },
+    {
+      "class_id": 70,
+      "room_id": 18,
+      "start_slot": 118
+    },
+    {
+      "class_id": 71,
+      "room_id": 18,
+      "start_slot": 84
+    }
+  ]
+}
