@@ -3,15 +3,15 @@
 // // Later this will feed into PDF generation and JSON API responses.
 // // For now it prints clean timetables to stdout.
 
-// use crate::types::{Class, Group, Room, Schedule, Teacher, slot_to_day_time, SLOTS_PER_DAY};
+// use crate::types::{Class, program, Room, Schedule, Teacher, slot_to_day_time, SLOTS_PER_DAY};
 
-// /// Print the full schedule, grouped by day then time
+// /// Print the full schedule, programed by day then time
 // pub fn print_full_schedule(
 //     schedule: &Schedule,
 //     classes: &[Class],
 //     teachers: &[Teacher],
 //     rooms: &[Room],
-//     groups: &[Group],
+//     programs: &[program],
 // ) {
 //     println!("\n{}", "═".repeat(70));
 //     println!("  GENERATED TIMETABLE");
@@ -45,22 +45,22 @@
 //             let end_time_in_day = end_slot % SLOTS_PER_DAY;
 //             let (_, end_time) = slot_to_day_time((entry.start_slot / SLOTS_PER_DAY) * SLOTS_PER_DAY + end_time_in_day);
 
-//             let group_names: Vec<&str> = class
-//                 .group_ids
+//             let program_names: Vec<&str> = class
+//                 .program_ids
 //                 .iter()
-//                 .map(|&gid| groups[gid].name.as_str())
+//                 .map(|&gid| programs[gid].name.as_str())
 //                 .collect();
 
 //             println!(
 //                 "  {:5} – {:5}  |  {:20}  |  {:10}  |  {}  |  {}",
 //                 start_time,
 //                 end_time,
-//                 class.subject_id,
+//                 class.course_id,
 //                 format!("{:?}", class.class_type),
 //                 teacher.name,
 //                 room.name,
 //             );
-//             println!("               |  Groups: {}", group_names.join(", "));
+//             println!("               |  programs: {}", program_names.join(", "));
 //             println!();
 //         }
 //     }
@@ -73,31 +73,31 @@
 //     classes: &[Class],
 //     teachers: &[Teacher],
 //     rooms: &[Room],
-//     groups: &[Group],
+//     programs: &[program],
 // ) {
 //     println!("\n{}", "─".repeat(60));
 //     println!("  Schedule for: {}", teachers[teacher_id].name);
 //     println!("{}\n", "─".repeat(60));
 
 //     let entries = schedule.for_teacher(teacher_id, classes);
-//     print_entries(&entries, classes, teachers, rooms, groups);
+//     print_entries(&entries, classes, teachers, rooms, programs);
 // }
 
-// /// Print a timetable filtered for one student group
-// pub fn print_group_schedule(
-//     group_id: usize,
+// /// Print a timetable filtered for one student program
+// pub fn print_program_schedule(
+//     program_id: usize,
 //     schedule: &Schedule,
 //     classes: &[Class],
 //     teachers: &[Teacher],
 //     rooms: &[Room],
-//     groups: &[Group],
+//     programs: &[program],
 // ) {
 //     println!("\n{}", "─".repeat(60));
-//     println!("  Schedule for: {}", groups[group_id].name);
+//     println!("  Schedule for: {}", programs[program_id].name);
 //     println!("{}\n", "─".repeat(60));
 
-//     let entries = schedule.for_group(group_id, classes);
-//     print_entries(&entries, classes, teachers, rooms, groups);
+//     let entries = schedule.for_program(program_id, classes);
+//     print_entries(&entries, classes, teachers, rooms, programs);
 // }
 
 // fn print_entries(
@@ -105,7 +105,7 @@
 //     classes: &[Class],
 //     teachers: &[Teacher],
 //     rooms: &[Room],
-//     groups: &[Group],
+//     programs: &[program],
 // ) {
 //     let day_names = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
 //     let mut sorted = entries.to_vec();
@@ -129,7 +129,7 @@
 //             "    {:5}–{:5}  {}  ({:?})  in {}",
 //             start_time,
 //             end_time,
-//             class.subject_id,
+//             class.course_id,
 //             class.class_type,
 //             rooms[entry.room_id].name,
 //         );
@@ -142,16 +142,16 @@
 // Later this will feed into PDF generation and JSON API responses.
 // For now it prints clean timetables to stdout.
 
-use crate::types::{Class, Group, Room, Schedule, Subject, Teacher, slot_to_day_time, SLOTS_PER_DAY};
+use crate::types::{Class, Program, Room, Schedule, Course, Teacher, slot_to_day_time, SLOTS_PER_DAY};
 
-/// Print the full schedule, grouped by day then time
+/// Print the full schedule, programed by day then time
 // pub fn print_full_schedule(
 //     schedule: &Schedule,
 //     classes: &[Class],
-//     subjects: &[Subject],
+//     courses: &[course],
 //     teachers: &[Teacher],
 //     rooms: &[Room],
-//     groups: &[Group],
+//     programs: &[program],
 // ) {
 //     println!("\n{}", "═".repeat(70));
 //     println!("  GENERATED TIMETABLE");
@@ -177,7 +177,7 @@ use crate::types::{Class, Group, Room, Schedule, Subject, Teacher, slot_to_day_t
 
 //         for entry in sorted {
 //             let class = &classes[entry.class_id];
-//             let subject = &subjects[class.subject_id];
+//             let course = &courses[class.course_id];
 //             let teacher = &teachers[class.teacher_id];
 //             let room = &rooms[entry.room_id];
 
@@ -186,22 +186,22 @@ use crate::types::{Class, Group, Room, Schedule, Subject, Teacher, slot_to_day_t
 //             let end_time_in_day = end_slot % SLOTS_PER_DAY;
 //             let (_, end_time) = slot_to_day_time((entry.start_slot / SLOTS_PER_DAY) * SLOTS_PER_DAY + end_time_in_day);
 
-//             let group_names: Vec<&str> = class
-//                 .group_ids
+//             let program_names: Vec<&str> = class
+//                 .program_ids
 //                 .iter()
-//                 .map(|&gid| groups[gid].name.as_str())
+//                 .map(|&gid| programs[gid].name.as_str())
 //                 .collect();
 
 //             println!(
 //                 "  {:5} – {:5}  |  {:20}  |  {:10}  |  {:15}  |  {}",
 //                 start_time,
 //                 end_time,
-//                 format!("{} ({})", subject.code, subject.name),
+//                 format!("{} ({})", course.code, course.name),
 //                 format!("{:?}", class.class_type),
 //                 teacher.name,
 //                 room.name,
 //             );
-//             println!("               |  Groups: {}", group_names.join(", "));
+//             println!("               |  programs: {}", program_names.join(", "));
 //             println!();
 //         }
 //     }
@@ -211,10 +211,10 @@ use crate::types::{Class, Group, Room, Schedule, Subject, Teacher, slot_to_day_t
 pub fn print_full_schedule(
     schedule: &Schedule,
     classes: &[Class],
-    subjects: &[Subject],
+    courses: &[Course],
     teachers: &[Teacher],
     rooms: &[Room],
-    groups: &[Group],
+    programs: &[Program],
 ) {
     println!("\n{}", "═".repeat(70));
     println!("  GENERATED TIMETABLE");
@@ -240,7 +240,7 @@ pub fn print_full_schedule(
 
         for entry in sorted {
             let class = &classes[entry.class_id];
-            let subject = &subjects[class.subject_id];
+            let course = &courses[class.course_id];
             let teacher = &teachers[class.teacher_id];
             let room = &rooms[entry.room_id];
 
@@ -250,10 +250,10 @@ pub fn print_full_schedule(
             let end_slot_absolute = entry.start_slot + class.duration_slots;
             let (_, end_time) = slot_to_day_time(end_slot_absolute);
 
-            let group_names: Vec<&str> = class
-                .group_ids
+            let program_names: Vec<&str> = class
+                .program_ids
                 .iter()
-                .map(|&gid| groups[gid].name.as_str())
+                .map(|&gid| programs[gid].name.as_str())
                 .collect();
 
             // Format duration for display
@@ -271,12 +271,12 @@ pub fn print_full_schedule(
                 start_time,
                 end_time,
                 duration_str,
-                format!("{} ({})", subject.code, subject.name),
+                format!("{} ({})", course.code, course.name),
                 format!("{:?}", class.class_type),
                 teacher.name,
                 room.name,
             );
-            println!("               |  Groups: {}", group_names.join(", "));
+            println!("               |  programs: {}", program_names.join(", "));
             println!();
         }
     }
@@ -287,45 +287,46 @@ pub fn print_teacher_schedule(
     teacher_id: usize,
     schedule: &Schedule,
     classes: &[Class],
-    subjects: &[Subject],
+    courses: &[Course],
     teachers: &[Teacher],
     rooms: &[Room],
-    groups: &[Group],
+    programs: &[Program],
 ) {
     println!("\n{}", "─".repeat(60));
     println!("  Schedule for: {}", teachers[teacher_id].name);
     println!("{}\n", "─".repeat(60));
 
     let entries = schedule.for_teacher(teacher_id, classes);
-    print_entries(&entries, classes, subjects, teachers, rooms, groups);
+    print_entries(&entries, classes, courses, teachers, rooms, programs);
 }
 
-/// Print a timetable filtered for one student group
-pub fn print_group_schedule(
-    group_id: usize,
+/// Print a timetable filtered for one student program
+pub fn print_program_schedule(
+    program_id: usize,
     schedule: &Schedule,
     classes: &[Class],
-    subjects: &[Subject],
+    courses: &[Course],
     teachers: &[Teacher],
     rooms: &[Room],
-    groups: &[Group],
+    programs: &[Program],
 ) {
     println!("\n{}", "─".repeat(60));
-    println!("  Schedule for: {}", groups[group_id].name);
+    println!("  Schedule for: {}", programs[program_id].name);
     println!("{}\n", "─".repeat(60));
 
-    let entries = schedule.for_group(group_id, classes);
-    print_entries(&entries, classes, subjects, teachers, rooms, groups);
+    let entries = schedule.for_program(program_id, classes);
+    print_entries(&entries, classes, courses, teachers, rooms, programs);
 }
 
 fn print_entries(
     entries: &[&crate::types::ScheduledEntry],
     classes: &[Class],
-    subjects: &[Subject],
+    courses: &[Course],
     teachers: &[Teacher],
     rooms: &[Room],
-    groups: &[Group],
+    programs: &[Program],
 ) {
+    let _ = programs;
     let day_names = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
     let mut sorted = entries.to_vec();
     sorted.sort_by_key(|e| e.start_slot);
@@ -340,7 +341,7 @@ fn print_entries(
         }
 
         let class = &classes[entry.class_id];
-        let subject = &subjects[class.subject_id];
+        let course = &courses[class.course_id];
         let (_, start_time) = slot_to_day_time(entry.start_slot);
         let end_slot_in_day = (entry.start_slot % SLOTS_PER_DAY) + class.duration_slots;
         let end_time = crate::types::slot_to_time(end_slot_in_day);
@@ -349,8 +350,8 @@ fn print_entries(
             "    {:5}–{:5}  {} ({})  {:?}  {}  in {}",
             start_time,
             end_time,
-            subject.code,
-            subject.name,
+            course.code,
+            course.name,
             class.class_type,
             teachers[class.teacher_id].name,
             rooms[entry.room_id].name,
@@ -358,13 +359,13 @@ fn print_entries(
     }
 }
 
-pub fn print_schedule_summary(schedule: &Schedule, classes: &[Class], subjects: &[Subject]) {
+pub fn print_schedule_summary(schedule: &Schedule, classes: &[Class], courses: &[Course]) {
     println!("\n📊 Schedule Summary:");
     println!("   Total classes scheduled: {}", schedule.entries.len());
     
     for entry in &schedule.entries {
         let class = &classes[entry.class_id];
-        let subject = &subjects[class.subject_id];
+        let course = &courses[class.course_id];
         let (day, start_time) = slot_to_day_time(entry.start_slot);
         let end_slot = entry.start_slot + class.duration_slots;
         let (_, end_time) = slot_to_day_time(end_slot);
@@ -372,8 +373,8 @@ pub fn print_schedule_summary(schedule: &Schedule, classes: &[Class], subjects: 
         println!(
             "   • {}: {} {} ({:?}) - {} to {} ({} slots)",
             day,
-            subject.code,
-            subject.name,
+            course.code,
+            course.name,
             class.class_type,
             start_time,
             end_time,

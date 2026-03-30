@@ -5,9 +5,9 @@
 // // mod scheduler;
 // // mod types;
 
-// // use types::{Class, ClassType, Group, Room, RoomType, Teacher};
+// // use types::{Class, ClassType, program, Room, RoomType, Teacher};
 // // use scheduler::{generate, SchedulerConfig};
-// // use display::{print_full_schedule, print_group_schedule, print_teacher_schedule};
+// // use display::{print_full_schedule, print_program_schedule, print_teacher_schedule};
 
 // // fn main() {
 // //     // ─────────────────────────────────────────
@@ -29,10 +29,10 @@
 // //         Room { id: 3, name: "Lab-B".to_string(),  capacity: 40,  room_type: RoomType::Lab },
 // //     ];
 
-// //     let groups = vec![
-// //         Group { id: 0, name: "CS-Y1-A".to_string(), size: 35 },
-// //         Group { id: 1, name: "CS-Y1-B".to_string(), size: 30 },
-// //         Group { id: 2, name: "CS-Y2-A".to_string(), size: 28 },
+// //     let programs = vec![
+// //         program { id: 0, name: "CS-Y1-A".to_string(), size: 35 },
+// //         program { id: 1, name: "CS-Y1-B".to_string(), size: 30 },
+// //         program { id: 2, name: "CS-Y2-A".to_string(), size: 28 },
 // //     ];
 
 // //     // Classes to be scheduled.
@@ -42,80 +42,80 @@
 // //         // Data Structures — Lecture for Y1-A and Y1-B (can be in either lecture hall)
 // //         Class {
 // //             id: 0,
-// //             subject: "Data Structures".to_string(),
+// //             Course: "Data Structures".to_string(),
 // //             class_type: ClassType::Lecture,
 // //             teacher_id: 0,
-// //             group_ids: vec![0, 1],
+// //             program_ids: vec![0, 1],
 // //             allowed_room_ids: vec![0, 1],
 // //             duration_slots: 4, // 2 hours
 // //         },
 // //         // Data Structures — Lab for Y1-A (lab rooms only)
 // //         Class {
 // //             id: 1,
-// //             subject: "Data Structures".to_string(),
+// //             Course: "Data Structures".to_string(),
 // //             class_type: ClassType::Lab,
 // //             teacher_id: 2,
-// //             group_ids: vec![0],
+// //             program_ids: vec![0],
 // //             allowed_room_ids: vec![2, 3],
 // //             duration_slots: 4,
 // //         },
 // //         // Data Structures — Lab for Y1-B
 // //         Class {
 // //             id: 2,
-// //             subject: "Data Structures".to_string(),
+// //             Course: "Data Structures".to_string(),
 // //             class_type: ClassType::Lab,
 // //             teacher_id: 2,
-// //             group_ids: vec![1],
+// //             program_ids: vec![1],
 // //             allowed_room_ids: vec![2, 3],
 // //             duration_slots: 4,
 // //         },
 // //         // Algorithms — Lecture for Y2-A
 // //         Class {
 // //             id: 3,
-// //             subject: "Algorithms".to_string(),
+// //             Course: "Algorithms".to_string(),
 // //             class_type: ClassType::Lecture,
 // //             teacher_id: 1,
-// //             group_ids: vec![2],
+// //             program_ids: vec![2],
 // //             allowed_room_ids: vec![0, 1],
 // //             duration_slots: 4,
 // //         },
 // //         // Algorithms — Exercise for Y2-A
 // //         Class {
 // //             id: 4,
-// //             subject: "Algorithms".to_string(),
+// //             Course: "Algorithms".to_string(),
 // //             class_type: ClassType::Tutorial,
 // //             teacher_id: 1,
-// //             group_ids: vec![2],
+// //             program_ids: vec![2],
 // //             allowed_room_ids: vec![0, 1],
 // //             duration_slots: 2, // 1 hour
 // //         },
 // //         // Operating Systems — Lecture for Y2-A
 // //         Class {
 // //             id: 5,
-// //             subject: "Operating Systems".to_string(),
+// //             Course: "Operating Systems".to_string(),
 // //             class_type: ClassType::Lecture,
 // //             teacher_id: 0,
-// //             group_ids: vec![2],
+// //             program_ids: vec![2],
 // //             allowed_room_ids: vec![0, 1],
 // //             duration_slots: 4,
 // //         },
 // //         // Databases — Lecture for Y1-A
 // //         Class {
 // //             id: 6,
-// //             subject: "Databases".to_string(),
+// //             Course: "Databases".to_string(),
 // //             class_type: ClassType::Lecture,
 // //             teacher_id: 1,
-// //             group_ids: vec![0],
+// //             program_ids: vec![0],
 // //             allowed_room_ids: vec![0, 1],
 // //             duration_slots: 4,
 // //         },
 // //         // Databases — Lab for Y1-A (30-min slot start = 9:30 AM example)
 // //         Class {
 // //             id: 7,
-// //             subject: "Databases".to_string(),
+// //             Course: "Databases".to_string(),
 // //             class_type: ClassType::Lab,
 // //             teacher_id: 2,
-// //             group_ids: vec![0],
+// //             program_ids: vec![0],
 // //             allowed_room_ids: vec![2, 3],
 // //             duration_slots: 4,
 // //         },
@@ -148,15 +148,15 @@
 // //     }
 
 // //     // Full timetable
-// //     print_full_schedule(&schedule, &classes, &teachers, &rooms, &groups);
+// //     print_full_schedule(&schedule, &classes, &teachers, &rooms, &programs);
 
 // //     // Personalized views — this is how filtering by person works
 // //     println!("\n{}", "═".repeat(70));
 // //     println!("  PERSONALIZED VIEWS");
 // //     println!("{}", "═".repeat(70));
 
-// //     print_teacher_schedule(0, &schedule, &classes, &teachers, &rooms, &groups); // Dr. Amara
-// //     print_group_schedule(0, &schedule, &classes, &teachers, &rooms, &groups);   // CS-Y1-A
+// //     print_teacher_schedule(0, &schedule, &classes, &teachers, &rooms, &programs); // Dr. Amara
+// //     print_program_schedule(0, &schedule, &classes, &teachers, &rooms, &programs);   // CS-Y1-A
 
 // //     // Save the schedule as JSON (for later use with a server / PDF generator)
 // //     let json = serde_json::to_string_pretty(&schedule).unwrap();
@@ -173,9 +173,9 @@
 // mod types;
 
 // use std::collections::HashMap;
-// use types::{Class, ClassType, Group, Room, RoomType, Subject, Teacher, TeachingType};
+// use types::{Class, ClassType, program, Room, RoomType, Course, Teacher, TeachingType};
 // use scheduler::{generate, SchedulerConfig};
-// use display::{print_full_schedule, print_group_schedule, print_teacher_schedule};
+// use display::{print_full_schedule, print_program_schedule, print_teacher_schedule};
 
 // fn main() {
 //     // ─────────────────────────────────────────
@@ -197,15 +197,15 @@
 //         Room { id: 3, name: "Lab-B".to_string(),  capacity: 40,  room_type: RoomType::Lab },
 //     ];
 
-//     let groups = vec![
-//         Group { id: 0, name: "CS-Y1-A".to_string(), size: 35 },
-//         Group { id: 1, name: "CS-Y1-B".to_string(), size: 30 },
-//         Group { id: 2, name: "CS-Y2-A".to_string(), size: 28 },
+//     let programs = vec![
+//         program { id: 0, name: "CS-Y1-A".to_string(), size: 35 },
+//         program { id: 1, name: "CS-Y1-B".to_string(), size: 30 },
+//         program { id: 2, name: "CS-Y2-A".to_string(), size: 28 },
 //     ];
 
-//     // Define subjects first
-//     let subjects = vec![
-//         Subject {
+//     // Define Courses first
+//     let Courses = vec![
+//         Course {
 //             id: 0,
 //             name: "Data Structures".to_string(),
 //             code: "CS201".to_string(),
@@ -214,7 +214,7 @@
 //                 TeachingType::Lab,
 //             ],
 //         },
-//         Subject {
+//         Course {
 //             id: 1,
 //             name: "Algorithms".to_string(),
 //             code: "CS202".to_string(),
@@ -223,7 +223,7 @@
 //                 TeachingType::Tutorial,
 //             ],
 //         },
-//         Subject {
+//         Course {
 //             id: 2,
 //             name: "Operating Systems".to_string(),
 //             code: "CS301".to_string(),
@@ -231,7 +231,7 @@
 //                 TeachingType::Lecture,
 //             ],
 //         },
-//         Subject {
+//         Course {
 //             id: 3,
 //             name: "Databases".to_string(),
 //             code: "CS203".to_string(),
@@ -248,80 +248,80 @@
 //         // Data Structures — Lecture for Y1-A and Y1-B
 //         Class {
 //             id: 0,
-//             subject_id: 0,  // CS201
+//             Course_id: 0,  // CS201
 //             class_type: ClassType::Lecture,
 //             teacher_id: 0,
-//             group_ids: vec![0, 1],
+//             program_ids: vec![0, 1],
 //             allowed_room_ids: vec![0, 1],
 //             duration_slots: 4, // 2 hours (Lecture standard)
 //         },
 //         // Data Structures — Lab for Y1-A
 //         Class {
 //             id: 1,
-//             subject_id: 0,  // CS201
+//             Course_id: 0,  // CS201
 //             class_type: ClassType::Lab,
 //             teacher_id: 2,
-//             group_ids: vec![0],
+//             program_ids: vec![0],
 //             allowed_room_ids: vec![2, 3],
 //             duration_slots: 2, // 1 hour (Lab standard)
 //         },
 //         // Data Structures — Lab for Y1-B
 //         Class {
 //             id: 2,
-//             subject_id: 0,  // CS201
+//             Course_id: 0,  // CS201
 //             class_type: ClassType::Lab,
 //             teacher_id: 2,
-//             group_ids: vec![1],
+//             program_ids: vec![1],
 //             allowed_room_ids: vec![2, 3],
 //             duration_slots: 2, // 1 hour (Lab standard)
 //         },
 //         // Algorithms — Lecture for Y2-A
 //         Class {
 //             id: 3,
-//             subject_id: 1,  // CS202
+//             Course_id: 1,  // CS202
 //             class_type: ClassType::Lecture,
 //             teacher_id: 1,
-//             group_ids: vec![2],
+//             program_ids: vec![2],
 //             allowed_room_ids: vec![0, 1],
 //             duration_slots: 4, // 2 hours (Lecture standard)
 //         },
 //         // Algorithms — Tutorial for Y2-A
 //         Class {
 //             id: 4,
-//             subject_id: 1,  // CS202
+//             Course_id: 1,  // CS202
 //             class_type: ClassType::Tutorial,  // Maps to TeachingType::Tutorial
 //             teacher_id: 1,
-//             group_ids: vec![2],
+//             program_ids: vec![2],
 //             allowed_room_ids: vec![0, 1],
 //             duration_slots: 2, // 1 hour (Tutorial standard)
 //         },
 //         // Operating Systems — Lecture for Y2-A
 //         Class {
 //             id: 5,
-//             subject_id: 2,  // CS301
+//             Course_id: 2,  // CS301
 //             class_type: ClassType::Lecture,
 //             teacher_id: 0,
-//             group_ids: vec![2],
+//             program_ids: vec![2],
 //             allowed_room_ids: vec![0, 1],
 //             duration_slots: 4, // 2 hours (Lecture standard)
 //         },
 //         // Databases — Lecture for Y1-A
 //         Class {
 //             id: 6,
-//             subject_id: 3,  // CS203
+//             Course_id: 3,  // CS203
 //             class_type: ClassType::Lecture,
 //             teacher_id: 1,
-//             group_ids: vec![0],
+//             program_ids: vec![0],
 //             allowed_room_ids: vec![0, 1],
 //             duration_slots: 4, // 2 hours (Lecture standard)
 //         },
 //         // Databases — Lab for Y1-A
 //         Class {
 //             id: 7,
-//             subject_id: 3,  // CS203
+//             Course_id: 3,  // CS203
 //             class_type: ClassType::Lab,
 //             teacher_id: 2,
-//             group_ids: vec![0],
+//             program_ids: vec![0],
 //             allowed_room_ids: vec![2, 3],
 //             duration_slots: 2, // 1 hour (Lab standard)
 //         },
@@ -354,15 +354,15 @@
 //     }
 
 //     // Full timetable
-//     print_full_schedule(&schedule, &classes, &subjects, &teachers, &rooms, &groups);
+//     print_full_schedule(&schedule, &classes, &Courses, &teachers, &rooms, &programs);
 
 //     // Personalized views — this is how filtering by person works
 //     println!("\n{}", "═".repeat(70));
 //     println!("  PERSONALIZED VIEWS");
 //     println!("{}", "═".repeat(70));
 
-//     print_teacher_schedule(0, &schedule, &classes, &subjects, &teachers, &rooms, &groups); // Dr. Amara
-//     print_group_schedule(0, &schedule, &classes, &subjects, &teachers, &rooms, &groups);   // CS-Y1-A
+//     print_teacher_schedule(0, &schedule, &classes, &Courses, &teachers, &rooms, &programs); // Dr. Amara
+//     print_program_schedule(0, &schedule, &classes, &Courses, &teachers, &rooms, &programs);   // CS-Y1-A
 
 //     // Save the schedule as JSON (for later use with a server / PDF generator)
 //     let json = serde_json::to_string_pretty(&schedule).unwrap();
@@ -377,11 +377,13 @@ mod constraints;
 mod display;
 mod scheduler;
 mod types;
+mod pdf;
 
 use std::collections::HashMap;
-use types::{Class, ClassType, Group, Room, RoomType, Subject, Teacher, TeachingType};
+use types::{Class, ClassType, Program, Room, RoomType, Course, Teacher, TeachingType};
 use scheduler::{generate, SchedulerConfig};
-use display::{print_full_schedule, print_group_schedule, print_teacher_schedule};
+use display::{print_full_schedule, print_program_schedule, print_teacher_schedule};
+use pdf::{generate_timetable_pdf, PdfConfig};
 
 fn main() {
     println!("🎓 UNIVERSITY TIMETABLE GENERATOR");
@@ -469,75 +471,75 @@ fn main() {
     ];
 
     // ─────────────────────────────────────────
-    //  STUDENT GROUPS (15 groups across years/departments)
+    //  STUDENT programS (15 programs across years/departments)
     // ─────────────────────────────────────────
-    let groups = vec![
+    let programs = vec![
         // Computer Science
-        Group { id: 0, name: "CS Year 1 - Section A".to_string(), size: 45 },
-        Group { id: 1, name: "CS Year 1 - Section B".to_string(), size: 42 },
-        Group { id: 2, name: "CS Year 2 - Section A".to_string(), size: 38 },
-        Group { id: 3, name: "CS Year 2 - Section B".to_string(), size: 35 },
-        Group { id: 4, name: "CS Year 3 - Section A".to_string(), size: 32 },
-        Group { id: 5, name: "CS Year 3 - Section B".to_string(), size: 30 },
+        Program { id: 0, name: "CS Year 1 - Section A".to_string(), size: 45 },
+        Program { id: 1, name: "CS Year 1 - Section B".to_string(), size: 42 },
+        Program { id: 2, name: "CS Year 2 - Section A".to_string(), size: 38 },
+        Program { id: 3, name: "CS Year 2 - Section B".to_string(), size: 35 },
+        Program { id: 4, name: "CS Year 3 - Section A".to_string(), size: 32 },
+        Program { id: 5, name: "CS Year 3 - Section B".to_string(), size: 30 },
         
         // Mathematics
-        Group { id: 6, name: "Math Year 1".to_string(), size: 40 },
-        Group { id: 7, name: "Math Year 2".to_string(), size: 35 },
-        Group { id: 8, name: "Math Year 3".to_string(), size: 28 },
+        Program { id: 6, name: "Math Year 1".to_string(), size: 40 },
+        Program { id: 7, name: "Math Year 2".to_string(), size: 35 },
+        Program { id: 8, name: "Math Year 3".to_string(), size: 28 },
         
         // Physics
-        Group { id: 9, name: "Physics Year 1".to_string(), size: 38 },
-        Group { id: 10, name: "Physics Year 2".to_string(), size: 32 },
-        Group { id: 11, name: "Physics Year 3".to_string(), size: 25 },
+        Program { id: 9, name: "Physics Year 1".to_string(), size: 38 },
+        Program { id: 10, name: "Physics Year 2".to_string(), size: 32 },
+        Program { id: 11, name: "Physics Year 3".to_string(), size: 25 },
         
         // Engineering
-        Group { id: 12, name: "Engineering Year 1".to_string(), size: 50 },
-        Group { id: 13, name: "Engineering Year 2".to_string(), size: 45 },
-        Group { id: 14, name: "Engineering Year 3".to_string(), size: 40 },
+        Program { id: 12, name: "Engineering Year 1".to_string(), size: 50 },
+        Program { id: 13, name: "Engineering Year 2".to_string(), size: 45 },
+        Program { id: 14, name: "Engineering Year 3".to_string(), size: 40 },
     ];
 
     // ─────────────────────────────────────────
-    //  SUBJECTS (25 subjects across departments)
+    //  CourseS (25 Courses across departments)
     // ─────────────────────────────────────────
-    let subjects = vec![
+    let courses = vec![
         // Computer Science Core
-        Subject { id: 0, name: "Programming Fundamentals".to_string(), code: "CS101".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Lab] },
-        Subject { id: 1, name: "Data Structures & Algorithms".to_string(), code: "CS201".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Tutorial, TeachingType::Lab] },
-        Subject { id: 2, name: "Database Systems".to_string(), code: "CS202".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Lab] },
-        Subject { id: 3, name: "Operating Systems".to_string(), code: "CS301".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Lab] },
-        Subject { id: 4, name: "Computer Networks".to_string(), code: "CS302".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Lab] },
-        Subject { id: 5, name: "Artificial Intelligence".to_string(), code: "CS401".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Lab] },
+        Course { id: 0, name: "Programming Fundamentals".to_string(), code: "CS101".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Lab] },
+        Course { id: 1, name: "Data Structures & Algorithms".to_string(), code: "CS201".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Tutorial, TeachingType::Lab] },
+        Course { id: 2, name: "Database Systems".to_string(), code: "CS202".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Lab] },
+        Course { id: 3, name: "Operating Systems".to_string(), code: "CS301".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Lab] },
+        Course { id: 4, name: "Computer Networks".to_string(), code: "CS302".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Lab] },
+        Course { id: 5, name: "Artificial Intelligence".to_string(), code: "CS401".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Lab] },
         
         // Mathematics
-        Subject { id: 6, name: "Calculus I".to_string(), code: "MATH101".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Tutorial] },
-        Subject { id: 7, name: "Linear Algebra".to_string(), code: "MATH201".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Tutorial] },
-        Subject { id: 8, name: "Discrete Mathematics".to_string(), code: "MATH202".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Tutorial] },
-        Subject { id: 9, name: "Probability & Statistics".to_string(), code: "MATH301".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Tutorial] },
+        Course { id: 6, name: "Calculus I".to_string(), code: "MATH101".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Tutorial] },
+        Course { id: 7, name: "Linear Algebra".to_string(), code: "MATH201".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Tutorial] },
+        Course { id: 8, name: "Discrete Mathematics".to_string(), code: "MATH202".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Tutorial] },
+        Course { id: 9, name: "Probability & Statistics".to_string(), code: "MATH301".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Tutorial] },
         
         // Physics
-        Subject { id: 10, name: "Classical Mechanics".to_string(), code: "PHY101".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Lab] },
-        Subject { id: 11, name: "Electromagnetism".to_string(), code: "PHY201".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Lab] },
-        Subject { id: 12, name: "Quantum Mechanics".to_string(), code: "PHY301".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Tutorial] },
+        Course { id: 10, name: "Classical Mechanics".to_string(), code: "PHY101".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Lab] },
+        Course { id: 11, name: "Electromagnetism".to_string(), code: "PHY201".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Lab] },
+        Course { id: 12, name: "Quantum Mechanics".to_string(), code: "PHY301".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Tutorial] },
         
         // Engineering
-        Subject { id: 13, name: "Circuit Analysis".to_string(), code: "ENG101".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Lab] },
-        Subject { id: 14, name: "Thermodynamics".to_string(), code: "ENG201".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Lab] },
-        Subject { id: 15, name: "Fluid Mechanics".to_string(), code: "ENG202".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Tutorial] },
+        Course { id: 13, name: "Circuit Analysis".to_string(), code: "ENG101".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Lab] },
+        Course { id: 14, name: "Thermodynamics".to_string(), code: "ENG201".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Lab] },
+        Course { id: 15, name: "Fluid Mechanics".to_string(), code: "ENG202".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Tutorial] },
         
         // Business
-        Subject { id: 16, name: "Principles of Management".to_string(), code: "BUS101".to_string(), allowed_teachings: vec![TeachingType::Lecture] },
-        Subject { id: 17, name: "Marketing Strategy".to_string(), code: "BUS201".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Tutorial] },
-        Subject { id: 18, name: "Financial Accounting".to_string(), code: "BUS202".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Tutorial] },
+        Course { id: 16, name: "Principles of Management".to_string(), code: "BUS101".to_string(), allowed_teachings: vec![TeachingType::Lecture] },
+        Course { id: 17, name: "Marketing Strategy".to_string(), code: "BUS201".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Tutorial] },
+        Course { id: 18, name: "Financial Accounting".to_string(), code: "BUS202".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Tutorial] },
         
         // Humanities
-        Subject { id: 19, name: "Philosophy of Science".to_string(), code: "HUM101".to_string(), allowed_teachings: vec![TeachingType::Lecture] },
-        Subject { id: 20, name: "Academic Writing".to_string(), code: "HUM102".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Tutorial] },
+        Course { id: 19, name: "Philosophy of Science".to_string(), code: "HUM101".to_string(), allowed_teachings: vec![TeachingType::Lecture] },
+        Course { id: 20, name: "Academic Writing".to_string(), code: "HUM102".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Tutorial] },
         
         // Cross-disciplinary
-        Subject { id: 21, name: "Computational Physics".to_string(), code: "PHY-CS401".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Lab] },
-        Subject { id: 22, name: "Data Science".to_string(), code: "CS-MATH401".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Lab] },
-        Subject { id: 23, name: "Robotics".to_string(), code: "ENG-CS401".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Lab] },
-        Subject { id: 24, name: "Technical Writing".to_string(), code: "ENG-HUM201".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Tutorial] },
+        Course { id: 21, name: "Computational Physics".to_string(), code: "PHY-CS401".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Lab] },
+        Course { id: 22, name: "Data Science".to_string(), code: "CS-MATH401".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Lab] },
+        Course { id: 23, name: "Robotics".to_string(), code: "ENG-CS401".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Lab] },
+        Course { id: 24, name: "Technical Writing".to_string(), code: "ENG-HUM201".to_string(), allowed_teachings: vec![TeachingType::Lecture, TeachingType::Tutorial] },
     ];
 
     // ─────────────────────────────────────────
@@ -549,10 +551,10 @@ fn main() {
     fn add_class(
         classes: &mut Vec<Class>,
         id: usize,
-        subject_id: usize,
+        course_id: usize,
         class_type: ClassType,
         teacher_id: usize,
-        group_ids: Vec<usize>,
+        program_ids: Vec<usize>,
         allowed_room_ids: Vec<usize>,
     ) {
         let duration = match class_type {
@@ -563,10 +565,10 @@ fn main() {
         
         classes.push(Class {
             id,
-            subject_id,
+            course_id,
             class_type,
             teacher_id,
-            group_ids,
+            program_ids,
             allowed_room_ids,
             duration_slots: duration,
         });
@@ -679,8 +681,8 @@ fn main() {
     println!("\n📊 DATASET STATISTICS:");
     println!("   • Teachers: {}", teachers.len());
     println!("   • Rooms: {}", rooms.len());
-    println!("   • Student Groups: {}", groups.len());
-    println!("   • Subjects: {}", subjects.len());
+    println!("   • Student programs: {}", programs.len());
+    println!("   • Courses: {}", courses.len());
     println!("   • Classes to schedule: {}", classes.len());
     
     let total_teaching_hours: u32 = classes.iter().map(|c| c.duration_slots as u32).sum();
@@ -700,16 +702,43 @@ fn main() {
         phase2_initial_temperature: 1.0,  // Higher temp for more exploration
         phase2_cooling_rate: 0.998,
     };
-    
+
     println!("\n🚀 Starting scheduler with aggressive settings...");
-    let schedule = generate(&classes, &rooms, &groups,config);
+    let schedule = generate(&classes, &rooms, &programs,config);
+    
+
+       // Generate PDF with all views
+    let pdf_config = PdfConfig {
+        title: "University Timetable".to_string(),
+        institution_name: "University of Technology".to_string(),
+        academic_year: "2024-2025".to_string(),
+        semester: "Fall Semester".to_string(),
+        include_teacher_views: true,
+        include_group_views: true,
+        include_room_utilization: true,
+        include_program_views: true,
+    };
+
+       match generate_timetable_pdf(
+        &schedule,
+        &classes,
+        &courses,
+        &teachers,
+        &rooms,
+        &programs,
+        &pdf_config,
+    ) {
+        Ok(output) => println!("📄 Output: {}", output),
+        Err(e) => eprintln!("❌ PDF generation failed: {}", e),
+    }
+    
     
     // ─────────────────────────────────────────
     //  PRINT RESULTS
     // ─────────────────────────────────────────
     
     let hard = constraints::hard_cost(&schedule, &classes);
-    let soft = constraints::soft_cost(&schedule, &classes, &rooms, &groups);
+    let soft = constraints::soft_cost(&schedule, &classes, &rooms, &programs);
     
     println!("\n╔══════════════════════════════════════════════════╗");
     println!("║  FINAL RESULTS                                   ║");
@@ -751,7 +780,7 @@ fn main() {
         
         for entry in sorted.iter().take(20 - entries_shown) {
             let class = &classes[entry.class_id];
-            let subject = &subjects[class.subject_id];
+            let course = &courses[class.course_id];
             let teacher = &teachers[class.teacher_id];
             let room = &rooms[entry.room_id];
             
@@ -766,7 +795,7 @@ fn main() {
                 start_time,
                 end_time,
                 duration_hours,
-                subject.code,
+                course.code,
                 format!("{:?}", class.class_type),
                 teacher.name.split_whitespace().last().unwrap_or(&teacher.name),
                 room.name
@@ -830,13 +859,7 @@ fn main() {
     }
     
     println!("   • Top 5 busiest teachers:");
-    // let mut teacher_loads_vec: Vec<(usize, usize)> = teacher_loads.iter().enumerate().collect();
-    // teacher_loads_vec.sort_by(|a, b| b.1.cmp(&a.1));
-    // for (teacher_id, load) in teacher_loads_vec.iter().take(5) {
-    //     if *load > 0 {
-    //         println!("     - {}: {} classes", teachers[*teacher_id].name, load);
-    //     }
-    // }
+    
     // Alternative: Use copied() to get owned values
 let mut teacher_loads_vec: Vec<(usize, usize)> = teacher_loads
     .iter()

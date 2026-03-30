@@ -68,9 +68,9 @@ pub enum RoomType {
     Tutorial,
 }
 
-/// A student group (e.g. "CS Year 2 Group A")
+/// A student program (e.g. "CS Year 2 program A")
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Group {
+pub struct Program {
     pub id: usize,
     pub name: String,
     pub size: u32,
@@ -81,16 +81,16 @@ pub struct Group {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Class {
     pub id: usize,
-    pub subject_id: usize,
+    pub course_id: usize,
     pub class_type: ClassType,
     pub teacher_id: usize,
-    pub group_ids: Vec<usize>,       // which student groups attend this
+    pub program_ids: Vec<usize>,       // which student programs attend this
     pub allowed_room_ids: Vec<usize>, // which rooms this can be held in
     pub duration_slots: u16,          // how many 30-min slots it lasts (2 = 1 hour)
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub struct Subject {
+pub struct Course {
     pub id: usize,
     pub(crate) name: String,
     pub(crate) code: String,
@@ -164,11 +164,11 @@ impl Schedule {
             .collect()
     }
 
-    /// All entries for a specific student group
-    pub fn for_group<'a>(&'a self, group_id: usize, classes: &'a [Class]) -> Vec<&'a ScheduledEntry> {
+    /// All entries for a specific student program
+    pub fn for_program<'a>(&'a self, program_id: usize, classes: &'a [Class]) -> Vec<&'a ScheduledEntry> {
         self.entries
             .iter()
-            .filter(|e| classes[e.class_id].group_ids.contains(&group_id))
+            .filter(|e| classes[e.class_id].program_ids.contains(&program_id))
             .collect()
     }
 

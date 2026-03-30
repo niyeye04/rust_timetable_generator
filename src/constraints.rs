@@ -7,7 +7,7 @@
 // The total cost function = hard_cost * BIG_WEIGHT + soft_cost
 // The algorithm drives this toward zero.
 
-use crate::types::{Class, ClassType, Group, Room, SLOTS_PER_DAY, Schedule, ScheduledEntry, Subject, TeachingType};
+use crate::types::{Class, ClassType, Program, Room, SLOTS_PER_DAY, Schedule, ScheduledEntry, Course, TeachingType};
 
 // ─────────────────────────────────────────────
 //  HARD CONSTRAINTS
@@ -58,8 +58,8 @@ pub fn room_conflicts(schedule: &Schedule, classes: &[Class]) -> u32 {
     conflicts
 }
 
-/// HARD: No student group can attend two classes at the same time.
-pub fn group_conflicts(schedule: &Schedule, classes: &[Class]) -> u32 {
+/// HARD: No student program can attend two classes at the same time.
+pub fn program_conflicts(schedule: &Schedule, classes: &[Class]) -> u32 {
     let mut conflicts = 0;
 
     for i in 0..schedule.entries.len() {
@@ -67,12 +67,12 @@ pub fn group_conflicts(schedule: &Schedule, classes: &[Class]) -> u32 {
             let a = &schedule.entries[i];
             let b = &schedule.entries[j];
 
-            // Check if any group appears in both classes
-            let a_groups = &classes[a.class_id].group_ids;
-            let b_groups = &classes[b.class_id].group_ids;
-            let shared_group = a_groups.iter().any(|g| b_groups.contains(g));
+            // Check if any program appears in both classes
+            let a_programs = &classes[a.class_id].program_ids;
+            let b_programs = &classes[b.class_id].program_ids;
+            let shared_program = a_programs.iter().any(|g| b_programs.contains(g));
 
-            if !shared_group {
+            if !shared_program {
                 continue;
             }
 
@@ -108,13 +108,13 @@ pub fn day_boundary_violations(schedule: &Schedule, classes: &[Class]) -> u32 {
         .count() as u32
 }
 
-/// HARD: Each class must have a teaching type that its subject allows
-pub fn invalid_teaching_types(schedule: &Schedule, classes: &[Class], subjects: &[Subject]) -> u32 {
+/// HARD: Each class must have a teaching type that its course allows
+pub fn invalid_teaching_types(schedule: &Schedule, classes: &[Class], courses: &[Course]) -> u32 {
     let mut violations = 0;
     
     for entry in &schedule.entries {
         let class = &classes[entry.class_id];
-        let subject = &subjects[class.subject_id];
+        let course = &courses[class.course_id];
         
         // Convert ClassType to TeachingType for comparison
         let teaching_type = match class.class_type {
@@ -123,8 +123,8 @@ pub fn invalid_teaching_types(schedule: &Schedule, classes: &[Class], subjects: 
             ClassType::Lab => TeachingType::Lab,
         };
         
-        // Check if this teaching type is allowed for this subject
-        if !subject.allowed_teachings.contains(&teaching_type) {
+        // Check if this teaching type is allowed for this course
+        if !course.allowed_teachings.contains(&teaching_type) {
             violations += 1;
         }
     }
@@ -132,23 +132,23 @@ pub fn invalid_teaching_types(schedule: &Schedule, classes: &[Class], subjects: 
     violations
 }
 
-/// HARD: Each subject must have all its required teaching types scheduled
-pub fn missing_teaching_types(schedule: &Schedule, classes: &[Class], subjects: &[Subject]) -> u32 {
+/// HARD: Each course must have all its required teaching types scheduled
+pub fn missing_teaching_types(schedule: &Schedule, classes: &[Class], courses: &[Course]) -> u32 {
     let mut violations = 0;
     
-    for subject in subjects {
+    for course in courses {
         // Track which teaching types we've actually scheduled
         // let mut scheduled_types = Vec::new();
         
-        // Find all classes for this subject
-        let subject_classes: Vec<&Class> = classes
+        // Find all classes for this course
+        let course_classes: Vec<&Class> = classes
             .iter()
-            .filter(|c| c.subject_id == subject.id)
+            .filter(|c| c.course_id == course.id)
             .collect();
         
         // Check if each required teaching type has at least one class
-        for required_type in &subject.allowed_teachings {
-            let has_class = subject_classes.iter().any(|class| {
+        for required_type in &course.allowed_teachings {
+            let has_class = course_classes.iter().any(|class| {
                 match (required_type, &class.class_type) {
                     (TeachingType::Lecture, ClassType::Lecture) => true,
                     (TeachingType::Tutorial, ClassType::Tutorial) => true,
@@ -159,8 +159,8 @@ pub fn missing_teaching_types(schedule: &Schedule, classes: &[Class], subjects: 
             
             if !has_class {
                 violations += 1;
-                println!("Subject {} missing required teaching type {:?}", 
-                         subject.code, required_type);
+                println!("course {} missing required teaching type {:?}", 
+                         course.code, required_type);
             }
         }
     }
@@ -203,7 +203,7 @@ pub fn invalid_class_durations(classes: &[Class]) -> u32 {
 pub fn hard_cost(schedule: &Schedule, classes: &[Class]) -> u32 {
     teacher_conflicts(schedule, classes)
         + room_conflicts(schedule, classes)
-        + group_conflicts(schedule, classes)
+        + program_conflicts(schedule, classes)
         + wrong_room_assignments(schedule, classes)
         + day_boundary_violations(schedule, classes)
         + invalid_class_durations(classes)  
@@ -213,14 +213,14 @@ pub fn hard_cost(schedule: &Schedule, classes: &[Class]) -> u32 {
 //  SOFT CONSTRAINTS
 // ─────────────────────────────────────────────
 
-/// SOFT: For each group, minimize gaps between classes on the same day.
-/// A "gap" is an empty slot between two classes for the same group.
+/// SOFT: For each program, minimize gaps between classes on the same day.
+/// A "gap" is an empty slot between two classes for the same program.
 /// e.g. Class at 9:00, nothing at 10:00–11:00, class again at 11:00 = 2 gap slots.
-pub fn group_idle_gaps(schedule: &Schedule, classes: &[Class]) -> u32 {
-    let all_group_ids: Vec<usize> = {
+pub fn program_idle_gaps(schedule: &Schedule, classes: &[Class]) -> u32 {
+    let all_program_ids: Vec<usize> = {
         let mut ids: Vec<usize> = classes
             .iter()
-            .flat_map(|c| c.group_ids.iter().cloned())
+            .flat_map(|c| c.program_ids.iter().cloned())
             .collect();
         ids.sort();
         ids.dedup();
@@ -229,13 +229,13 @@ pub fn group_idle_gaps(schedule: &Schedule, classes: &[Class]) -> u32 {
 
     let mut total_gaps = 0;
 
-    for group_id in all_group_ids {
+    for program_id in all_program_ids {
         for day in 0..5u16 {
-            // Collect all slots this group has class on this day
+            // Collect all slots this program has class on this day
             let mut busy_slots: Vec<u16> = schedule
                 .entries
                 .iter()
-                .filter(|e| classes[e.class_id].group_ids.contains(&(group_id as usize)))
+                .filter(|e| classes[e.class_id].program_ids.contains(&(program_id as usize)))
                 .flat_map(|e| {
                     let duration = classes[e.class_id].duration_slots;
                     (e.start_slot..e.start_slot + duration)
@@ -270,7 +270,7 @@ pub fn room_utilization_penalty(
     schedule: &Schedule, 
     classes: &[Class], 
     rooms: &[Room], 
-    groups: &[Group]
+    programs: &[Program]
 ) -> u32 {
     let mut penalty = 0;
     
@@ -278,11 +278,11 @@ pub fn room_utilization_penalty(
         let class = &classes[entry.class_id];
         let room = &rooms[entry.room_id];
         
-        // Calculate total group size for this class
+        // Calculate total program size for this class
         let total_students: u32 = class
-            .group_ids
+            .program_ids
             .iter()
-            .map(|&gid| groups[gid].size)
+            .map(|&gid| programs[gid].size)
             .sum();
         
         // Skip if room is too small (this should be caught by hard constraints)
@@ -310,29 +310,29 @@ pub fn room_utilization_penalty(
     penalty
 }
 
-/// SOFT: Lectures should come before exercises/labs for the same subject_id.
+/// SOFT: Lectures should come before exercises/labs for the same course_id.
 /// Returns count of ordering violations.
 // pub fn class_type_ordering(schedule: &Schedule, classes: &[Class]) -> u32 {
 //     use crate::types::ClassType;
 //     let mut violations = 0;
 
-//     // Group entries by subject_id
-//     let subjects: Vec<usize> = {
-//         let mut s: Vec<usize> = classes.iter().map(|c| c.subject_id.clone()).collect();
+//     // program entries by course_id
+//     let courses: Vec<usize> = {
+//         let mut s: Vec<usize> = classes.iter().map(|c| c.course_id.clone()).collect();
 //         s.sort();
 //         s.dedup();
 //         s
 //     };
 
-//     for subject_id in subjects {
-//         let subject_entries: Vec<&ScheduledEntry> = schedule
+//     for course_id in courses {
+//         let course_entries: Vec<&ScheduledEntry> = schedule
 //             .entries
 //             .iter()
-//             .filter(|e| classes[e.class_id].subject_id == subject_id)
+//             .filter(|e| classes[e.class_id].course_id == course_id)
 //             .collect();
 
-//         for a in &subject_entries {
-//             for b in &subject_entries {
+//         for a in &course_entries {
+//             for b in &course_entries {
 //                 let a_type = &classes[a.class_id].class_type;
 //                 let b_type = &classes[b.class_id].class_type;
 
@@ -357,22 +357,22 @@ pub fn class_type_ordering(schedule: &Schedule, classes: &[Class]) -> u32 {
     use crate::types::ClassType;
     let mut violations = 0;
 
-    let subjects: Vec<usize> = {
-        let mut s: Vec<usize> = classes.iter().map(|c| c.subject_id).collect();
+    let courses: Vec<usize> = {
+        let mut s: Vec<usize> = classes.iter().map(|c| c.course_id).collect();
         s.sort();
         s.dedup();
         s
     };
 
-    for subject_id in subjects {
-        let subject_entries: Vec<&ScheduledEntry> = schedule
+    for course_id in courses {
+        let course_entries: Vec<&ScheduledEntry> = schedule
             .entries
             .iter()
-            .filter(|e| classes[e.class_id].subject_id == subject_id)
+            .filter(|e| classes[e.class_id].course_id == course_id)
             .collect();
 
-        for a in &subject_entries {
-            for b in &subject_entries {
+        for a in &course_entries {
+            for b in &course_entries {
                 let a_type = &classes[a.class_id].class_type;
                 let b_type = &classes[b.class_id].class_type;
                 
@@ -393,26 +393,26 @@ pub fn class_type_ordering(schedule: &Schedule, classes: &[Class]) -> u32 {
 
 /// Total soft cost — minimize this after hard cost is zero.
 // pub fn soft_cost(schedule: &Schedule, classes: &[Class]) -> u32 {
-//     group_idle_gaps(schedule, classes) + class_type_ordering(schedule, classes) + room_utilization_penalty(schedule, classes, rooms, groups)
+//     program_idle_gaps(schedule, classes) + class_type_ordering(schedule, classes) + room_utilization_penalty(schedule, classes, rooms, programs)
 // }
 
 pub fn soft_cost(
     schedule: &Schedule, 
     classes: &[Class], 
     rooms: &[Room],
-    groups: &[Group]
+    programs: &[Program]
 ) -> u32 {
-    group_idle_gaps(schedule, classes)
+    program_idle_gaps(schedule, classes)
         + class_type_ordering(schedule, classes)
-        + room_utilization_penalty(schedule, classes, rooms, groups)  // Add this
-        // + optimal_room_matching_penalty(schedule, classes, rooms, groups)  // Or this
+        + room_utilization_penalty(schedule, classes, rooms, programs)  // Add this
+        // + optimal_room_matching_penalty(schedule, classes, rooms, programs)  // Or this
 }
 
 /// Combined cost used by the algorithm.
 /// Hard violations are weighted heavily so they're always fixed first.
-pub fn total_cost(schedule: &Schedule, classes: &[Class],rooms: &[Room],groups: &[Group]) -> u32 {
+pub fn total_cost(schedule: &Schedule, classes: &[Class],rooms: &[Room],programs: &[Program]) -> u32 {
     let hard = hard_cost(schedule, classes);
-    let soft = soft_cost(schedule, classes, rooms,groups);
+    let soft = soft_cost(schedule, classes, rooms,programs);
     hard * 1000 + soft
 }
 

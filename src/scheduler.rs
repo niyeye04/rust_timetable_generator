@@ -15,7 +15,7 @@ use rand::prelude::*;          // brings Rng + random_range into scope for rand 
 use rand::seq::IndexedRandom; // for .choose() on slices
 
 use crate::constraints::{hard_cost, soft_cost};
-use crate::types::{Class, Group, Room, SLOTS_PER_DAY, Schedule, ScheduledEntry};
+use crate::types::{Class, Program, Room, SLOTS_PER_DAY, Schedule, ScheduledEntry};
 
 // ─────────────────────────────────────────────
 //  INITIAL SCHEDULE
@@ -128,14 +128,14 @@ pub fn phase2_simulated_annealing(
     initial: Schedule,
     classes: &[Class],
     rooms: &[Room],
-    groups: &[Group],
+    programs: &[Program],
     iterations: u32,
     initial_temperature: f64,
     cooling_rate: f64,
 ) -> Schedule {
     let mut rng = rand::rng();
     let mut current = initial;
-    let mut current_soft = soft_cost(&current, classes, rooms, groups);
+    let mut current_soft = soft_cost(&current, classes, rooms, programs);
     let mut temperature = initial_temperature;
 
     println!("\nPhase 2 start — soft cost: {}", current_soft);
@@ -152,7 +152,7 @@ pub fn phase2_simulated_annealing(
             continue;
         }
 
-        let candidate_soft = soft_cost(&candidate, classes, rooms, groups);
+        let candidate_soft = soft_cost(&candidate, classes, rooms, programs);
         let delta = candidate_soft as f64 - current_soft as f64;
 
         // Accept if better, or probabilistically if worse (Simulated Annealing)
@@ -200,7 +200,7 @@ impl Default for SchedulerConfig {
     }
 }
 
-pub fn generate(classes: &[Class], rooms: &[Room],groups: &[Group], config: SchedulerConfig) -> Schedule {
+pub fn generate(classes: &[Class], rooms: &[Room],programs: &[Program], config: SchedulerConfig) -> Schedule {
     let initial = random_initial_schedule(classes, rooms);
 
     let after_phase1 = phase1_fix_hard_constraints(
@@ -215,7 +215,7 @@ pub fn generate(classes: &[Class], rooms: &[Room],groups: &[Group], config: Sche
         after_phase1,
         classes,
         rooms,
-        groups,
+        programs,
         config.phase2_iterations,
         config.phase2_initial_temperature,
         config.phase2_cooling_rate,
