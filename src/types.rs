@@ -2,43 +2,60 @@
 
 use serde::{Deserialize, Serialize};
 
-// ─────────────────────────────────────────────
-//  TIME REPRESENTATION
-//  We use 30-minute slots. Slot 0 = 8:00 AM.
-//  slot_to_time(0)  -> "08:00"
-//  slot_to_time(1)  -> "08:30"
-//  slot_to_time(3)  -> "09:30"  ← yes, minutes work!
-//
-//  Per day: 8:00 AM to 9:00 PM = 26 slots
-//  Full week: 5 days × 26 slots = 130 slots
-// ─────────────────────────────────────────────
-
-pub const SLOTS_PER_DAY: u16 = 26; // 8:00 AM – 9:00 PM in 30-min blocks
-pub const DAYS: u8 = 5;            // Monday–Friday
-pub const TOTAL_SLOTS: u16 = SLOTS_PER_DAY * DAYS as u16; // 130
-
-/// Convert a slot index to a human-readable time string.
-/// slot 0 → "08:00", slot 1 → "08:30", slot 3 → "09:30"
-pub fn slot_to_time(slot: u16) -> String {
-    let minutes_from_8am = slot * 30;
-    let hour = 8 + minutes_from_8am / 60;
-    let minute = minutes_from_8am % 60;
-    format!("{:02}:{:02}", hour, minute)
+// TODO: Error handling to this if one put values that can't work
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct TimeConfig {
+    pub start_hour: u8,
+    pub start_minute: u8,
+    pub minutes_per_slot: u16,
+    pub slots_per_day: u16,
+    pub days: u8,
 }
 
-/// Convert a slot index to (day_name, time_string)
-pub fn slot_to_day_time(slot: u16) -> (String, String) {
-    let day_index = slot / SLOTS_PER_DAY;
-    let time_slot = slot % SLOTS_PER_DAY;
-    let day = match day_index {
-        0 => "Monday",
-        1 => "Tuesday",
-        2 => "Wednesday",
-        3 => "Thursday",
-        4 => "Friday",
-        _ => "Unknown",
-    };
-    (day.to_string(), slot_to_time(time_slot))
+impl Default for TimeConfig {
+    fn default() -> Self {
+        Self {
+            start_hour: 7,
+            start_minute: 30,
+            minutes_per_slot: 30,
+            slots_per_day: 26,
+            days: 5, //5 (Mon-Fri)
+        }
+    }
+}
+
+impl TimeConfig {
+    pub fn slot_to_time(&self, slot: u16) -> String {
+        let total_minutes =
+            (self.start_hour as u16 * 60 + self.start_minute as u16) + slot * self.minutes_per_slot;
+
+        let hour = total_minutes / 60;
+        let minute = total_minutes % 60;
+        format!("{:02}:{:02}", hour, minute)
+    }
+
+    pub fn slot_to_day_time(&self, slot: u16) -> (String, String) {
+        let day_index = slot / self.slots_per_day;
+        let time_slot = slot % self.slots_per_day;
+
+        // TODO: Handle error here if number is greter than 6
+        let day = match day_index {
+            0 => "Monday",
+            1 => "Tuesday",
+            2 => "Wednesday",
+            3 => "Thursday",
+            4 => "Friday",
+            5 => "Saturday",
+            6 => "Sunday",
+            _ => "Nothing",
+        };
+        (day.to_string(), self.slot_to_time(time_slot))
+    }
+
+    // Helper
+    pub fn total_slots(&self) -> u16 {
+        self.slots_per_day * self.days as u16
+    }
 }
 
 // ─────────────────────────────────────────────
@@ -68,12 +85,13 @@ pub enum RoomType {
     Tutorial,
 }
 
-/// A student program (e.g. "CS Year 2 program A")
+/// A student program (e.g. "Computer Science Year 2, CS Year 1")
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Program {
     pub id: usize,
     pub name: String,
     pub size: u32,
+    pub acronym: String, // CS for Computer Science
 }
 
 /// A class that needs to be scheduled.
@@ -83,10 +101,10 @@ pub struct Class {
     pub id: usize,
     pub course_id: usize,
     pub class_type: ClassType,
-    pub teacher_id: usize,
-    pub program_ids: Vec<usize>,       // which student programs attend this
+    pub teacher_ids: Vec<usize>, // Teacher(s) who will teach the class
+    pub program_ids: Vec<usize>, // which student programs attend this
     pub allowed_room_ids: Vec<usize>, // which rooms this can be held in
-    pub duration_slots: u16,          // how many 30-min slots it lasts (2 = 1 hour)
+    pub duration_slots: u16,     // how many 30-min slots it lasts (2 = 1 hour)
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -94,17 +112,38 @@ pub struct Course {
     pub id: usize,
     pub(crate) name: String,
     pub(crate) code: String,
-    pub(crate) allowed_teachings: Vec<TeachingType>
+    pub(crate) allowed_teachings: Vec<TeachingType>,
+    pub(crate) teacher_ids: Vec<usize>, // which teachers teach this course
+    pub(crate) program_ids: Vec<usize>, // Which programs study this course
 }
 
+/// This represents the type of teaching (lecture, tutorial, lab) and the number of required sessions for rach teaching.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub enum TeachingType {
-    Lecture,
-    Tutorial,
-    Lab,
+    Lecture { required_sessions: u16 },
+    Tutorial { required_sessions: u16 },
+    Lab { required_sessions: u16 },
 }
 
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+impl TeachingType {
+    pub fn required_sessions(&self) -> u16 {
+        match self {
+            TeachingType::Lecture { required_sessions } => *required_sessions,
+            TeachingType::Tutorial { required_sessions } => *required_sessions,
+            TeachingType::Lab { required_sessions } => *required_sessions,
+        }
+    }
+
+    pub fn to_class_type(&self) -> ClassType {
+        match self {
+            TeachingType::Lecture { .. } => ClassType::Lecture,
+            TeachingType::Tutorial { .. } => ClassType::Tutorial,
+            TeachingType::Lab { .. } => ClassType::Lab,
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, Serialize, Deserialize,Eq, Hash, PartialEq)]
 pub enum ClassType {
     Lecture,
     Tutorial,
@@ -129,14 +168,19 @@ impl ScheduledEntry {
     /// Returns all absolute slots this entry occupies.
     /// A 2-slot class starting at slot 5 occupies [5, 6].
     pub fn occupied_slots(&self, classes: &[Class]) -> Vec<u16> {
-        let duration = classes[self.class_id].duration_slots;
-        (self.start_slot..self.start_slot + duration).collect()
+        let duration = classes
+            .get(self.class_id)
+            .map(|c| c.duration_slots)
+            .unwrap_or(1);
+        let end_slot = self.start_slot + duration;
+
+        (self.start_slot..end_slot).collect()
     }
 
-    /// Human-readable day + start time
-    pub fn display_time(&self) -> (String, String) {
-        slot_to_day_time(self.start_slot)
-    }
+    // /// Human-readable day + start time
+    // pub fn display_time(&self) -> (String, String) {
+    //     slot_to_day_time(self.start_slot)
+    // }
 }
 
 // ─────────────────────────────────────────────
@@ -153,27 +197,47 @@ pub struct Schedule {
 
 impl Schedule {
     pub fn new() -> Self {
-        Schedule { entries: Vec::new() }
+        Schedule {
+            entries: Vec::new(),
+        }
     }
 
     /// All entries for a specific teacher
-    pub fn for_teacher<'a>(&'a self, teacher_id: usize, classes: &'a [Class]) -> Vec<&'a ScheduledEntry> {
+    pub fn for_teacher<'a>(
+        &'a self,
+        teacher_id: usize,
+        classes: &'a [Class],
+    ) -> Vec<&'a ScheduledEntry> {
         self.entries
             .iter()
-            .filter(|e| classes[e.class_id].teacher_id == teacher_id)
+            .filter(|e| {
+                classes
+                    .get(e.class_id)
+                    .map_or(false, |c| c.teacher_ids.contains(&teacher_id))
+            })
             .collect()
     }
 
     /// All entries for a specific student program
-    pub fn for_program<'a>(&'a self, program_id: usize, classes: &'a [Class]) -> Vec<&'a ScheduledEntry> {
+    pub fn for_program<'a>(
+        &'a self,
+        program_id: usize,
+        classes: &'a [Class],
+    ) -> Vec<&'a ScheduledEntry> {
         self.entries
             .iter()
-            .filter(|e| classes[e.class_id].program_ids.contains(&program_id))
+            .filter(|e| {
+                classes
+                    .get(e.class_id)
+                    .map_or(false, |c| c.program_ids.contains(&program_id))
+            })
             .collect()
     }
-
     /// All entries in a specific room
     pub fn for_room(&self, room_id: usize) -> Vec<&ScheduledEntry> {
-        self.entries.iter().filter(|e| e.room_id == room_id).collect()
+        self.entries
+            .iter()
+            .filter(|e| e.room_id == room_id)
+            .collect()
     }
 }
