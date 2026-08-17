@@ -41,7 +41,7 @@ fn change_only_room(entry: &mut ScheduledEntry, class: &Class, rng: &mut impl Rn
     entry.room_id = room_id;
 }
 
-/// Full random replacement (original disruptive move) - used rarely
+/// Full random replacement - rarely used
 fn full_random_move(
     entry: &mut ScheduledEntry,
     class: &Class,
@@ -58,8 +58,6 @@ fn full_random_move(
     entry.start_slot = day * config.slots_per_day + slot_in_day;
 }
 
-// / Main mutation function with mixed strategies (less disruptive)
-// / Main mutation function with mixed strategies
 fn mutate_entry(
     entry: &mut ScheduledEntry,
     class: &Class,
@@ -155,7 +153,7 @@ pub fn random_initial_schedule(classes: &[Class], config: &TimeConfig) -> Schedu
 }
 
 // ─────────────────────────────────────────────
-// PHASE 1 — Fix hard constraints 
+// PHASE 1 — Fix hard constraints
 // ─────────────────────────────────────────────
 
 pub fn phase1_fix_hard_constraints(

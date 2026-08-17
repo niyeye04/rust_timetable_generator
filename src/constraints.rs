@@ -121,7 +121,8 @@ pub fn missing_teaching_types(classes: &[Class], courses: &[Course]) -> u32 {
     let mut violations = 0;
 
     for course in courses {
-        let mut scheduled: std::collections::HashMap<ClassType, u16> = std::collections::HashMap::new();
+        let mut scheduled: std::collections::HashMap<ClassType, u16> =
+            std::collections::HashMap::new();
 
         // Count scheduled sessions per type for this course
         for class in classes.iter().filter(|c| c.course_id == course.id) {
@@ -140,7 +141,6 @@ pub fn missing_teaching_types(classes: &[Class], courses: &[Course]) -> u32 {
     }
     violations
 }
-
 
 /// HARD: Validate class durations match teaching type standards.
 pub fn invalid_class_durations(classes: &[Class]) -> u32 {
@@ -367,41 +367,6 @@ pub fn class_type_ordering(schedule: &Schedule, classes: &[Class]) -> u32 {
     }
     violations
 }
-
-/// SOFT: Encourage even distribution of classes across the days.
-// pub fn day_balance_penalty(
-//     schedule: &Schedule,
-//     classes: &[Class],
-//     config: &TimeConfig,
-// ) -> u32 {
-//     if config.days == 0 {
-//         return 0;
-//     }
-
-//     // Count how many classes start on each day
-//     let mut day_counts = vec![0u32; config.days as usize];
-
-//     for entry in &schedule.entries {
-//         let day = (entry.start_slot / config.slots_per_day) as usize;
-//         if day < day_counts.len() {
-//             day_counts[day] += 1;
-//         }
-//     }
-
-//     // Calculate average classes per day
-//     let total_classes = schedule.entries.len() as u32;
-//     let average = total_classes as f64 / config.days as f64;
-
-//     let mut penalty = 0u32;
-
-//     for &count in &day_counts {
-//         let diff = (count as f64 - average).abs();   // how far from average
-//         // Penalize bigger deviations more (quadratic penalty)
-//         penalty += (diff * diff * 2.0) as u32;       // ×2 makes it stronger
-//     }
-
-//     penalty
-// }
 
 /// SOFT: Encourage reasonable balance across days (not too strict)
 pub fn day_balance_penalty(schedule: &Schedule, classes: &[Class], config: &TimeConfig) -> u32 {
